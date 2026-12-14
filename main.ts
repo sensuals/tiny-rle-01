@@ -1,1 +1,4 @@
-import{readFileSync as r,writeFileSync as w,readdirSync as d}from'node:fs';const e=process.env,i=e.MAKEFUN_INPUT_DIR||'/input',o=e.MAKEFUN_OUTPUT_DIR||'/output',[v]=d(i);w(o+'/'+v.slice(0,-2)+'out',r(i+'/'+v,'utf8').split('\n').slice(1).map(l=>l.replace(/(.)\1*/g,(m,c)=>m.length+c)).join('\n'));
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+const { MAKEFUN_INPUT_DIR: input = '/input', MAKEFUN_OUTPUT_DIR: output = '/output' } = process.env;
+const [value] = readdirSync(input);
+writeFileSync(output + '/' + value.slice(0, -2) + 'out', readFileSync(input + '/' + value, 'utf8').split('\n').slice(1).map((line) => line.replace(/(.)\1*/g, (file, result) => file.length + result)).join('\n'));
